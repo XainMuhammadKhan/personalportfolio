@@ -23,3 +23,10 @@ dist-ssr
 *.sln
 *.sw?
 .env
+.hero-work/
+__pycache__/
+
+proofs/
+Black-and-White Studio Portrait with Sunglasses.png
+Blank-faced clay bust with sunglasses.png
+Left-facing clay bust with sunglasses.png

@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import Navbar from './Components/Layouts/Navbar';
 import HeroSection from './Components/Sections/HeroSection';
+import PortraitHero from './Components/Sections/PortraitHero';
 import AboutSection from './Components/Sections/AboutSection';
 import SkillsSection from './Components/Sections/SkillsSection';
 import ExperienceSection from './Components/Sections/ExperienceSection';
@@ -31,6 +32,7 @@ function App() {
       <SectionIndicator />
 
       <main>
+        <PortraitHero />
         <HeroSection />
         <AboutSection />
         <SkillsSection />

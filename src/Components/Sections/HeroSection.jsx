@@ -8,7 +8,7 @@ import TypewriterSkills from '../Ui/TypeWriterSkills';
 const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=xain.k19%40gmail.com&su=Project%20Enquiry';
 
 const HeroSection = () => (
-  <section id="hero" className="hero section-wrap">
+  <section id="intro" className="hero section-wrap" tabIndex="-1">
     <div className="hero-grid content-width">
       <div className="hero-copy reveal-in">
         <div className="availability-pill">
