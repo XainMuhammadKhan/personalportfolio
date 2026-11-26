@@ -5,8 +5,6 @@ import { HiArrowUpRight } from 'react-icons/hi2';
 import BlobImage from '../Ui/BlobImage';
 import TypewriterSkills from '../Ui/TypeWriterSkills';
 
-const gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=xain.k19%40gmail.com&su=Project%20Enquiry';
-
 const HeroSection = () => (
   <section id="intro" className="hero section-wrap" tabIndex="-1">
     <div className="hero-grid content-width">
@@ -32,7 +30,7 @@ const HeroSection = () => (
           <a href="#projects" className="neo-button">
             Explore my work <HiArrowDown />
           </a>
-          <a href={gmailUrl} target="_blank" rel="noreferrer" className="neo-button neo-button-ghost">
+          <a href="#contact" className="neo-button neo-button-ghost">
             Hire me <HiArrowUpRight />
           </a>
         </div>

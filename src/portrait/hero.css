@@ -157,7 +157,15 @@ html[data-portrait-cover] :is(.site-header, .section-indicator, .back-to-top, .n
   .portrait-hero * { transition: none; }
 }
 
-html[data-portrait-lock] { overflow: hidden; }
+html[data-portrait-lock] { overflow: hidden; overscroll-behavior: none; }
+html[data-portrait-lock] body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
 #hero[data-portrait-main] { height: 0; overflow: hidden; }
 .portrait-landing-layer {
   position: fixed !important;

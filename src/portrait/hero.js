@@ -42,6 +42,7 @@ export function mountPortrait(root, options = {}) {
   const enter = root.querySelector('.portrait-enter');
   const landing = options.landing ?? null;
   const html = document.documentElement;
+  if (landing) html.setAttribute('data-portrait-lock', '');
   const cells = document.createElement('canvas');
   const cellSize = 6;
   let mode = 'photo';
@@ -190,6 +191,14 @@ export function mountPortrait(root, options = {}) {
     window.scrollTo({ top: 0, behavior: 'instant' });
     landing.focus({ preventScroll: true });
   }
+  const skip = root.parentElement?.querySelector('.portrait-skip');
+  skip?.addEventListener('click', event => {
+    if (!landing) return;
+    event.preventDefault();
+    mode = 'main';
+    root.dataset.mode = mode;
+    enterMain();
+  }, { signal });
   enter.addEventListener('click', () => {
     if ((phase !== 'dots' && phase !== 'photo') || !landing) return;
     mode = 'main';
@@ -266,7 +275,7 @@ export function mountPortrait(root, options = {}) {
   }, { signal });
 
   function stillPortrait(error) {
-    if (signal.aborted) return;
+    if (signal.aborted || phase === 'main') return;
     pause();
     if (error) console.warn('Showing the still portfolio portrait.', error);
     fallback.src = photoUrl ?? options.embedded?.photo ?? ((options.assetBase ?? '/hero/') + 'portrait.webp');
@@ -285,13 +294,13 @@ export function mountPortrait(root, options = {}) {
       }),
       import('./scene.js'),
     ]);
-    if (signal.aborted) return;
+    if (signal.aborted || phase === 'main') return;
     photoUrl = URL.createObjectURL(new Blob([assets.photo], { type: 'image/webp' }));
     const img = new Image();
     img.src = photoUrl;
     font = new FontFace('Portrait Anton', assets.font);
     await Promise.all([img.decode(), font.load()]);
-    if (signal.aborted) return;
+    if (signal.aborted || phase === 'main') return;
     document.fonts.add(font);
     const model = unpackBust(assets.dots);
     if (model.width !== img.naturalWidth || model.height !== img.naturalHeight) {

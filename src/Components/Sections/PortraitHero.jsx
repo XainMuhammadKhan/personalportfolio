@@ -7,6 +7,7 @@ export default function PortraitHero() {
   useLayoutEffect(() => {
     const element = stage.current;
     const html = document.documentElement;
+    html.setAttribute('data-portrait-lock', '');
     const setCover = active => html.toggleAttribute('data-portrait-cover', active);
     setCover(element.getBoundingClientRect().bottom > 105);
     const observer = new IntersectionObserver(([entry]) => setCover(entry.isIntersecting), {
