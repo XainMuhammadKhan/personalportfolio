@@ -1,0 +1,762 @@
+/* ==========================================================================
+   3D SCROLL-DRIVEN PORTFOLIO WORLD & FUTURISTIC HUD OVERHAUL
+   Matches the obsidian (#070708) & crimson (#ff1f3d) palette
+   ========================================================================== */
+
+.app-shell.app-shell-3d {
+  background: transparent;
+  overflow: visible;
+}
+
+.app-shell.app-shell-3d main,
+.app-shell.app-shell-3d .site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Fixed full-viewport 3D WebGL backdrop */
+.world-3d-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #090204;
+}
+
+.world-3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.world-3d-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 48%, transparent 38%, rgba(7, 3, 5, 0.62) 100%),
+    linear-gradient(180deg, rgba(7, 3, 5, 0.56) 0%, transparent 18%, transparent 76%, rgba(7, 3, 5, 0.72) 100%);
+}
+
+/* ==========================================================================
+   FROSTED OBSIDIAN GLASS HUD PANELS
+   ========================================================================== */
+.glass-hud-panel {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-top-color: rgba(255, 110, 130, 0.24);
+  background: linear-gradient(145deg, rgba(16, 12, 14, 0.74) 0%, rgba(9, 7, 9, 0.84) 100%);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(255, 31, 61, 0.06);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.glass-hud-panel:hover {
+  border-color: rgba(255, 31, 61, 0.38);
+  box-shadow:
+    0 24px 52px rgba(0, 0, 0, 0.76),
+    0 0 32px rgba(255, 31, 61, 0.12),
+    inset 0 1px 0 rgba(255, 140, 155, 0.14);
+}
+
+/* ==========================================================================
+   TOP HUD NAVBAR (VIDEO-INSPIRED PILL BAR)
+   ========================================================================== */
+.hud-nav-shell {
+  background: linear-gradient(145deg, rgba(18, 13, 15, 0.78), rgba(8, 6, 8, 0.82));
+  border-color: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 8px 10px 8px 20px;
+}
+
+.brand-pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 10px var(--red), 0 0 22px rgba(255, 31, 61, 0.75);
+}
+
+.brand-sub {
+  margin-left: 8px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(244, 240, 241, 0.56);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+}
+
+.hud-nav-pills {
+  gap: 6px;
+}
+
+.hud-nav-pills a {
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.hud-nav-pills a::after {
+  display: none;
+}
+
+.hud-nav-pills a:hover,
+.hud-nav-pills a.is-active {
+  color: #fff;
+  background: rgba(255, 31, 61, 0.14);
+  border-color: rgba(255, 31, 61, 0.42);
+}
+
+.hud-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-portal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(18, 12, 14, 0.76);
+  color: #d6c9cc;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.hud-portal-btn:hover {
+  border-color: rgba(255, 31, 61, 0.62);
+  color: #ff4d65;
+  box-shadow: 0 0 20px rgba(255, 31, 61, 0.25);
+}
+
+/* ==========================================================================
+   RIGHT-EDGE 3D DEPTH & SCROLL RING GAUGE
+   ========================================================================== */
+.hud-depth-rail {
+  position: fixed;
+  top: 50%;
+  left: auto;
+  right: 20px;
+  z-index: 45;
+  display: flex;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transform: translateY(-50%);
+}
+
+.hud-scroll-rings {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(12, 8, 10, 0.7);
+  backdrop-filter: blur(10px);
+}
+
+.hud-scroll-rings span {
+  display: block;
+  width: 14px;
+  height: 5px;
+  border: 1px solid rgba(255, 70, 96, 0.75);
+  border-radius: 50%;
+  animation: ringFloat 2.2s ease-in-out infinite;
+}
+
+.hud-scroll-rings span:nth-child(2) {
+  animation-delay: 0.22s;
+  opacity: 0.75;
+}
+
+.hud-scroll-rings span:nth-child(3) {
+  animation-delay: 0.44s;
+  opacity: 0.5;
+}
+
+@keyframes ringFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+}
+
+.hud-depth-track {
+  width: 2px;
+  height: 76px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hud-depth-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #ff1f3d, #ff8295);
+  box-shadow: 0 0 10px #ff1f3d;
+  transform-origin: top;
+}
+
+.hud-waypoints {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hud-depth-rail .hud-waypoints a {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  background: rgba(12, 8, 10, 0.72);
+  color: rgba(244, 240, 241, 0.52);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  transition: all 180ms ease;
+}
+
+.hud-depth-rail .hud-waypoints a:hover,
+.hud-depth-rail .hud-waypoints a.active {
+  border-color: rgba(255, 31, 61, 0.75);
+  background: rgba(255, 31, 61, 0.22);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(255, 31, 61, 0.42);
+}
+
+.hud-depth-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(10, 7, 9, 0.74);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.56rem;
+  line-height: 1.25;
+  color: rgba(244, 240, 241, 0.52);
+}
+
+.hud-depth-readout strong {
+  color: var(--red-bright);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   STAGE 00 — HERO 3D STAGE (FRAMES THE ORBITAL CUBE-RING CORE)
+   ========================================================================== */
+.hero.hero-3d {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 104svh;
+  padding: 108px 0 64px;
+}
+
+.hero.hero-3d::before {
+  display: none;
+}
+
+.hero-3d-frame {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hero-3d-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-telemetry-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 31, 61, 0.24);
+  border-radius: 999px;
+  background: rgba(12, 8, 10, 0.68);
+  backdrop-filter: blur(12px);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: rgba(244, 240, 241, 0.64);
+}
+
+.hero-telemetry-tag strong {
+  color: var(--red-bright);
+}
+
+/* Open center aperture letting the 3D Orbital Core breathe */
+.hero-3d-aperture {
+  position: relative;
+  flex: 1;
+  min-height: clamp(190px, 31vh, 330px);
+  pointer-events: none;
+}
+
+.aperture-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: rgba(255, 45, 73, 0.45);
+  border-style: solid;
+  border-width: 0;
+}
+
+.aperture-corner.tl { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
+.aperture-corner.tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
+.aperture-corner.bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.aperture-corner.br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+.hero-3d-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 340px);
+  align-items: end;
+  gap: 36px;
+}
+
+.hero-3d-headline-col {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 720ms cubic-bezier(0.2, 0.72, 0, 1), transform 720ms cubic-bezier(0.2, 0.72, 0, 1);
+}
+
+.hero-3d.is-entered .hero-3d-headline-col {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-3d .hero-kicker {
+  margin: 0 0 10px;
+}
+
+.hero-3d .hero-display-title {
+  max-width: 820px;
+  font-size: clamp(2.8rem, 5.8vw, 5.7rem);
+  font-weight: 700;
+  line-height: 0.91;
+  letter-spacing: -0.055em;
+  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.8);
+}
+
+.hero-3d .role-line {
+  margin-top: 16px;
+  min-height: 34px;
+}
+
+.hero-3d .hero-summary {
+  margin-top: 12px;
+  max-width: 580px;
+  color: rgba(244, 240, 241, 0.78);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+.hero-3d .hero-actions {
+  margin-top: 24px;
+}
+
+/* Compact Developer ID Card */
+.hero-id-card {
+  padding: 18px;
+  border-radius: 22px;
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 820ms 120ms cubic-bezier(0.2, 0.72, 0, 1), transform 820ms 120ms cubic-bezier(0.2, 0.72, 0, 1), border-color 220ms ease;
+}
+
+.hero-3d.is-entered .hero-id-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-id-photo {
+  position: relative;
+  height: 195px;
+  overflow: hidden;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 31, 61, 0.24);
+  background: #0d090b;
+}
+
+.hero-id-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: grayscale(0.88) contrast(1.12) brightness(0.88);
+  transition: filter 320ms ease, transform 320ms ease;
+}
+
+.hero-id-card:hover .hero-id-photo img {
+  filter: grayscale(0.25) contrast(1.08) brightness(0.95);
+  transform: scale(1.03);
+}
+
+.hero-id-live {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(8, 6, 8, 0.8);
+  border: 1px solid rgba(255, 31, 61, 0.45);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: #ff4d66;
+}
+
+.hero-id-live::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 8px var(--red);
+}
+
+.hero-id-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.hero-id-stats > div {
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.hero-id-stats strong {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.35rem;
+  color: var(--red-bright);
+  line-height: 1;
+}
+
+.hero-id-stats span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-id-links {
+  margin-top: 14px;
+  padding-top: 14px;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+}
+
+/* ==========================================================================
+   3D SCROLL STAGE SECTIONS (PACING FOR CAMERA FLY-THROUGH)
+   ========================================================================== */
+.stage-section {
+  padding: 160px 0 140px;
+  min-height: 102vh;
+  display: flex;
+  align-items: center;
+}
+
+.stage-section .section-heading h2,
+.stage-section .contact-intro h2 {
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.82);
+}
+
+.stage-asymmetric-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.62fr) minmax(0, 1.38fr);
+  gap: 44px;
+  align-items: start;
+  margin-bottom: 32px;
+}
+
+.stage-asymmetric-reverse {
+  grid-template-columns: minmax(0, 1.38fr) minmax(220px, 0.62fr);
+}
+
+.stage-3d-window {
+  position: sticky;
+  top: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 440px;
+  padding: 20px 0;
+  pointer-events: none;
+}
+
+.stage-3d-window-right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.stage-counter-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  line-height: 1;
+}
+
+.stage-counter-badge strong {
+  font-size: clamp(3.4rem, 5.5vw, 5.2rem);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.06em;
+  text-shadow: 0 0 28px rgba(255, 31, 61, 0.45);
+}
+
+.stage-counter-badge span {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 1.05rem;
+  color: var(--red-bright);
+  letter-spacing: 0.1em;
+}
+
+.stage-window-caption {
+  margin: 10px 0 0;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  color: rgba(244, 240, 241, 0.56);
+}
+
+.stage-header-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stage-counter-inline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.9rem;
+  color: var(--red-bright);
+}
+
+.stage-counter-inline strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.1rem;
+  color: #fff;
+  letter-spacing: -0.05em;
+}
+
+.compact-heading {
+  margin-bottom: 28px;
+}
+
+.compact-heading p {
+  margin-top: 16px;
+  color: rgba(244, 240, 241, 0.78);
+  line-height: 1.75;
+}
+
+.stats-grid-4 {
+  margin-top: 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stats-grid-4 .stat-card {
+  min-height: 112px;
+  padding: 20px 16px;
+  border-radius: 18px;
+}
+
+.stats-grid-4 .stat-card strong {
+  font-size: 1.95rem;
+}
+
+/* Project Node Sync Tag */
+.project-node-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-node-tag {
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 31, 61, 0.32);
+  background: rgba(255, 31, 61, 0.1);
+  color: #ff6b80;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.project-card:hover .project-node-tag {
+  background: rgba(255, 31, 61, 0.28);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(255, 31, 61, 0.45);
+}
+
+.credentials-grid-compact {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contact-intro-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Footer glass backing */
+.hud-footer {
+  background: linear-gradient(180deg, rgba(8, 5, 7, 0.65), rgba(6, 4, 6, 0.94));
+  backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(255, 31, 61, 0.22);
+}
+
+.footer-replay-link {
+  margin-top: 14px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 31, 61, 0.32);
+  border-radius: 999px;
+  background: rgba(255, 31, 61, 0.1);
+  color: #ff5b73;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.footer-replay-link:hover {
+  background: rgba(255, 31, 61, 0.24);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(255, 31, 61, 0.35);
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .hud-depth-rail {
+    display: none;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .hero-3d-bottom {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .hero-3d-aperture {
+    min-height: 150px;
+  }
+
+  .hero-id-card {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .hero-id-photo {
+    height: 150px;
+  }
+
+  .hero-id-stats {
+    margin-top: 0;
+  }
+
+  .stage-section {
+    padding: 112px 0 96px;
+    min-height: auto;
+  }
+
+  .stage-asymmetric-grid,
+  .stage-asymmetric-reverse {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .stage-3d-window {
+    position: static;
+    min-height: auto;
+    padding: 0;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .stats-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .credentials-grid-compact {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero.hero-3d {
+    padding: 96px 0 54px;
+  }
+
+  .hero-id-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-id-photo {
+    height: 190px;
+  }
+}

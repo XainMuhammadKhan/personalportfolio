@@ -19,27 +19,32 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="section-wrap contact-section">
+    <section id="contact" className="section-wrap stage-section contact-section">
       <div className="content-width">
         <div className="contact-intro">
-          <span className="eyebrow"><HiOutlineSparkles /> 06 / Contact</span>
+          <div className="contact-intro-top">
+            <span className="eyebrow"><HiOutlineSparkles /> 06 / Contact</span>
+            <div className="stage-counter-inline">
+              <strong>06</strong> <span>/ 06</span>
+            </div>
+          </div>
           <h2>Have an idea?<br /><em>Let&apos;s make it real.</em></h2>
           <p>Tell me what you&apos;re building, where it needs to go and what success looks like. I&apos;ll meet you there.</p>
         </div>
 
         <div className="contact-grid">
           <aside className="contact-details">
-            <a className="neo-panel contact-item" href="mailto:xain.k19@gmail.com">
+            <a className="glass-hud-panel contact-item" href="mailto:xain.k19@gmail.com">
               <div className="icon-well"><HiMail /></div>
               <div><span>Email</span><strong>xain.k19@gmail.com</strong></div>
               <HiArrowUpRight className="contact-arrow" />
             </a>
-            <a className="neo-panel contact-item" href="tel:+923352909044">
+            <a className="glass-hud-panel contact-item" href="tel:+923352909044">
               <div className="icon-well"><HiOutlinePhone /></div>
               <div><span>Phone</span><strong>+92 335 2909044</strong></div>
               <HiArrowUpRight className="contact-arrow" />
             </a>
-            <div className="neo-panel contact-item">
+            <div className="glass-hud-panel contact-item">
               <div className="icon-well"><HiOutlineLocationMarker /></div>
               <div><span>Location</span><strong>Karachi, Pakistan</strong></div>
             </div>
@@ -49,7 +54,7 @@ const ContactSection = () => {
             </div>
           </aside>
 
-          <form className="neo-panel contact-form" onSubmit={openGmail}>
+          <form className="glass-hud-panel contact-form" onSubmit={openGmail}>
             <div className="form-row">
               <label>
                 <span>Your name</span>

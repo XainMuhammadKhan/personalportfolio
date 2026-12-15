@@ -46,17 +46,24 @@ const groups = [
 ];
 
 const SkillsSection = () => (
-  <section id="skills" className="section-wrap section-tinted">
+  <section id="skills" className="section-wrap stage-section">
     <div className="content-width">
-      <header className="section-heading centered-heading">
-        <span className="eyebrow"><HiOutlineChip /> 02 / Capabilities</span>
-        <h2>One stack. <em>Every layer.</em></h2>
-        <p>From the first wireframe to the final endpoint, these are the tools I reach for to ship complete products.</p>
+      <header className="section-heading split-heading">
+        <div>
+          <span className="eyebrow"><HiOutlineChip /> 02 / Capabilities</span>
+          <h2>One stack.<br /><em>Every layer.</em></h2>
+        </div>
+        <div className="stage-header-meta">
+          <div className="stage-counter-inline">
+            <strong>02</strong> <span>/ 06</span>
+          </div>
+          <p>From the first wireframe to the final endpoint, these are the tools I reach for to ship complete products.</p>
+        </div>
       </header>
 
       <div className="skills-grid">
         {groups.map((group) => (
-          <article className="neo-panel skill-group" key={group.title}>
+          <article className="glass-hud-panel skill-group" key={group.title}>
             <div className="skill-group-head">
               <span>{group.number}</span>
               <h3>{group.title}</h3>

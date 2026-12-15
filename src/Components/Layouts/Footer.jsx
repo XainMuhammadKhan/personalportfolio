@@ -6,14 +6,26 @@ const footerLinks = [
   ['Projects', '#projects'], ['Credentials', '#certifications'], ['Contact', '#contact'],
 ];
 
-const Footer = () => (
-  <footer className="site-footer">
+const Footer = ({ onReplayPortal }) => (
+  <footer className="site-footer hud-footer">
     <div className="content-width footer-grid">
       <div className="footer-brand">
-        <a href="#hero" className="brand-mark" aria-label="Back to home">
+        <a href="#intro" className="brand-mark" aria-label="Back to home">
           <span className="brand-bracket">&lt;</span>XK<span className="brand-bracket">/&gt;</span>
         </a>
         <p>Full-stack and mobile developer building sharp products from Karachi, Pakistan.</p>
+        {onReplayPortal && (
+          <button
+            type="button"
+            className="footer-replay-link"
+            onClick={() => {
+              window.scrollTo({ top: 0, behavior: 'instant' });
+              onReplayPortal();
+            }}
+          >
+            ↺ Replay Glyph Portal
+          </button>
+        )}
       </div>
       <div>
         <span className="footer-label">Navigate</span>

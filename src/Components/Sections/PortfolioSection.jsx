@@ -64,8 +64,8 @@ const projects = [
   },
 ];
 
-const PortfolioSection = () => (
-  <section id="projects" className="section-wrap section-tinted">
+const PortfolioSection = ({ onHoverProject }) => (
+  <section id="projects" className="section-wrap stage-section">
     <div className="content-width">
       <header className="section-heading project-heading">
         <div>
@@ -73,7 +73,10 @@ const PortfolioSection = () => (
           <h2>Products with purpose.<br /><em>Built end to end.</em></h2>
         </div>
         <div className="heading-action">
-          <p>Six focused products spanning education, finance, communication, commerce and property technology.</p>
+          <div className="stage-counter-inline">
+            <strong>04</strong> <span>/ 06</span>
+          </div>
+          <p>Six focused products spanning education, finance, communication, commerce and property technology. Hover a card to energize its 3D node.</p>
           <a href="https://github.com/XainMuhammadKhan" target="_blank" rel="noreferrer" className="text-link">
             All repositories <FaGithub />
           </a>
@@ -84,10 +87,20 @@ const PortfolioSection = () => (
         {projects.map((project, index) => {
           const Icon = project.icon;
           return (
-            <article className="neo-panel project-card project-icon-card" key={project.title}>
+            <article
+              className="glass-hud-panel project-card project-icon-card"
+              key={project.title}
+              onMouseEnter={() => onHoverProject?.(index)}
+              onMouseLeave={() => onHoverProject?.(-1)}
+              onFocus={() => onHoverProject?.(index)}
+              onBlur={() => onHoverProject?.(-1)}
+            >
               <div className="project-card-top">
                 <div className="project-icon-well"><Icon /></div>
-                {project.featured ? <span className="featured-badge">★ Featured</span> : <span className="project-order">{String(index + 1).padStart(2, '0')}</span>}
+                <div className="project-node-meta">
+                  <span className="project-node-tag">NODE 0{index + 1}</span>
+                  {project.featured ? <span className="featured-badge">★ Featured</span> : <span className="project-order">{String(index + 1).padStart(2, '0')}</span>}
+                </div>
               </div>
 
               <div className="project-body">

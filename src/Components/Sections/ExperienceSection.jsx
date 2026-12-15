@@ -30,14 +30,19 @@ const journey = [
 ];
 
 const ExperienceSection = () => (
-  <section id="experience" className="section-wrap">
+  <section id="experience" className="section-wrap stage-section">
     <div className="content-width">
       <header className="section-heading split-heading">
         <div>
           <span className="eyebrow"><HiBriefcase /> 03 / Experience</span>
           <h2>The path so far.<br /><em>Still moving.</em></h2>
         </div>
-        <p>A practical journey built through shipping projects, learning across the stack and treating every new constraint as part of the craft.</p>
+        <div className="stage-header-meta">
+          <div className="stage-counter-inline">
+            <strong>03</strong> <span>/ 06</span>
+          </div>
+          <p>A practical journey built through shipping projects, learning across the stack and treating every new constraint as part of the craft.</p>
+        </div>
       </header>
 
       <div className="timeline">
@@ -50,7 +55,7 @@ const ExperienceSection = () => (
               <strong>{period}</strong>
               <span>{type}</span>
             </div>
-            <div className="neo-panel timeline-card">
+            <div className="glass-hud-panel timeline-card">
               <div className="icon-well"><Icon /></div>
               <div>
                 <h3>{title}</h3>
