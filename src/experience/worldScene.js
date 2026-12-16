@@ -28,7 +28,7 @@ function createCircuitTexture() {
 
   const rng = createRng(9012);
   // Subtle grid lines
-  ctx.strokeStyle = 'rgba(255, 31, 61, 0.16)';
+  ctx.strokeStyle = 'rgba(255, 8, 32, 0.22)';
   ctx.lineWidth = 1;
   for (let i = 0; i <= size; i += 16) {
     ctx.beginPath();
@@ -41,21 +41,21 @@ function createCircuitTexture() {
     ctx.stroke();
   }
 
-  // Glowing horizontal/vertical circuit traces
+  // Sharp laser-crimson horizontal/vertical circuit traces
   for (let i = 0; i < 42; i++) {
     const x = Math.floor(rng() * 16) * 16;
     const y = Math.floor(rng() * 16) * 16;
     const w = (1 + Math.floor(rng() * 5)) * 16;
     const bright = rng() > 0.55;
-    ctx.fillStyle = bright ? 'rgba(255, 52, 82, 0.85)' : 'rgba(255, 25, 55, 0.35)';
+    ctx.fillStyle = bright ? 'rgba(255, 10, 32, 0.95)' : 'rgba(205, 0, 22, 0.45)';
     if (rng() > 0.45) {
-      ctx.fillRect(x, y, w, bright ? 4 : 2);
+      ctx.fillRect(x, y, w, bright ? 3 : 2);
     } else {
-      ctx.fillRect(x, y, bright ? 4 : 2, w);
+      ctx.fillRect(x, y, bright ? 3 : 2, w);
     }
     if (bright) {
-      ctx.fillStyle = 'rgba(255, 215, 224, 0.95)';
-      ctx.fillRect(x - 1, y - 1, 5, 5);
+      ctx.fillStyle = 'rgba(255, 22, 45, 1.0)';
+      ctx.fillRect(x - 1, y - 1, 4, 4);
     }
   }
 
@@ -77,9 +77,9 @@ function createParticleTexture() {
   canvas.height = size;
   const ctx = canvas.getContext('2d');
   const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  grad.addColorStop(0, 'rgba(255, 235, 240, 1)');
-  grad.addColorStop(0.28, 'rgba(255, 38, 68, 0.88)');
-  grad.addColorStop(0.65, 'rgba(180, 8, 34, 0.25)');
+  grad.addColorStop(0, 'rgba(255, 16, 40, 1)');
+  grad.addColorStop(0.32, 'rgba(255, 8, 28, 0.92)');
+  grad.addColorStop(0.68, 'rgba(170, 0, 20, 0.28)');
   grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
@@ -108,55 +108,56 @@ export function mountPortfolio3DWorld(canvas, options = {}) {
   const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 1.75);
   renderer.setPixelRatio(dpr);
   renderer.setSize(window.innerWidth, window.innerHeight, false);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  // Keep saturated laser-crimson sharp (ACESFilmic desaturates bright reds into milky pink)
+  renderer.toneMapping = THREE.LinearToneMapping;
+  renderer.toneMappingExposure = 1.02;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x090204);
-  scene.fog = new THREE.FogExp2(0x160207, 0.021);
+  scene.background = new THREE.Color(0x060102);
+  scene.fog = new THREE.FogExp2(0x110104, 0.022);
 
   const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.2, 260);
   camera.position.set(0, 1.2, 16);
 
-  // Post-processing bloom for that glowing 2027 WebGL look
+  // Tight, razor-sharp crimson bloom (glowy edges without milky washout)
   const composer = new EffectComposer(renderer);
   const renderPass = new RenderPass(scene, camera);
   composer.addPass(renderPass);
 
   const bloomPass = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth, window.innerHeight),
-    isMobile ? 0.45 : 0.78,
-    0.5,
-    0.3
+    isMobile ? 0.36 : 0.56,
+    0.34,
+    0.38
   );
   composer.addPass(bloomPass);
   composer.addPass(new OutputPass());
 
-  // --- Lighting ---
-  const ambient = new THREE.AmbientLight(0x3a0c16, 1.4);
+  // --- Lighting (deep saturated crimson, zero pastel white-pink wash) ---
+  const ambient = new THREE.AmbientLight(0x280208, 1.15);
   scene.add(ambient);
 
-  const heroKeyLight = new THREE.PointLight(0xff1f3d, 65, 55, 1.6);
+  const heroKeyLight = new THREE.PointLight(0xff0820, 52, 55, 1.65);
   heroKeyLight.position.set(0, 3.5, 4);
   scene.add(heroKeyLight);
 
-  const aboutLight = new THREE.PointLight(0xff2947, 55, 50, 1.5);
+  const aboutLight = new THREE.PointLight(0xff0a24, 48, 50, 1.55);
   aboutLight.position.set(-4, 4, -36);
   scene.add(aboutLight);
 
-  const skillsLight = new THREE.PointLight(0xff304f, 60, 55, 1.5);
+  const skillsLight = new THREE.PointLight(0xff0a24, 52, 55, 1.55);
   skillsLight.position.set(0, 3, -72);
   scene.add(skillsLight);
 
-  const projectsLight = new THREE.PointLight(0xff1f3d, 65, 60, 1.5);
+  const projectsLight = new THREE.PointLight(0xff0820, 56, 60, 1.55);
   projectsLight.position.set(0, 5, -132);
   scene.add(projectsLight);
 
-  const spireLight = new THREE.PointLight(0xff425c, 75, 65, 1.4);
+  const spireLight = new THREE.PointLight(0xff0e28, 62, 65, 1.45);
   spireLight.position.set(4.5, 6, -158);
   scene.add(spireLight);
 
-  const dirLight = new THREE.DirectionalLight(0xff6b82, 0.9);
+  const dirLight = new THREE.DirectionalLight(0xff1430, 0.72);
   dirLight.position.set(12, 24, 18);
   scene.add(dirLight);
 
@@ -165,39 +166,39 @@ export function mountPortfolio3DWorld(canvas, options = {}) {
 
   // Shared materials
   const obsidianMat = new THREE.MeshStandardMaterial({
-    color: 0x0e080a,
-    roughness: 0.32,
-    metalness: 0.78,
-    emissive: 0x1b0206,
-    emissiveIntensity: 0.45,
+    color: 0x0a0406,
+    roughness: 0.28,
+    metalness: 0.85,
+    emissive: 0x1c0005,
+    emissiveIntensity: 0.55,
   });
 
   const circuitWallMat = new THREE.MeshStandardMaterial({
-    color: 0x15080b,
-    roughness: 0.28,
-    metalness: 0.82,
-    emissive: 0xff1f3d,
+    color: 0x0d0305,
+    roughness: 0.26,
+    metalness: 0.86,
+    emissive: 0xff0822,
     emissiveMap: circuitTex,
-    emissiveIntensity: 1.55,
+    emissiveIntensity: 1.4,
   });
 
   const crimsonGlowMat = new THREE.MeshBasicMaterial({
-    color: 0xff2242,
+    color: 0xff0a24,
     transparent: true,
-    opacity: 0.92,
+    opacity: 0.96,
   });
 
   const roseHotMat = new THREE.MeshBasicMaterial({
-    color: 0xffb8c4,
+    color: 0xff1e38,
     transparent: true,
-    opacity: 0.95,
+    opacity: 0.98,
   });
 
   const wireCrimsonMat = new THREE.MeshBasicMaterial({
-    color: 0xff2b4a,
+    color: 0xff0a24,
     wireframe: true,
     transparent: true,
-    opacity: 0.36,
+    opacity: 0.46,
   });
 
   // =========================================================================
@@ -232,42 +233,42 @@ export function mountPortfolio3DWorld(canvas, options = {}) {
   // Luminous inner plasma core + wireframe shield
   const innerCore = new THREE.Mesh(
     new THREE.IcosahedronGeometry(1.35, 2),
-    new THREE.MeshBasicMaterial({ color: 0xff2140, wireframe: true, transparent: true, opacity: 0.55 })
+    new THREE.MeshBasicMaterial({ color: 0xff0822, wireframe: true, transparent: true, opacity: 0.72 })
   );
   heroCoreGroup.add(innerCore);
 
   const nucleus = new THREE.Mesh(
     new THREE.OctahedronGeometry(0.75, 0),
-    new THREE.MeshBasicMaterial({ color: 0xffd2da })
+    new THREE.MeshBasicMaterial({ color: 0xff1430 })
   );
   heroCoreGroup.add(nucleus);
 
   // Precision tilted orbital rings around the hero core
   const heroRings = [];
   const ringConfigs = [
-    { r: 4.5, tube: 0.022, rx: 0.42, ry: 0.2, op: 0.65 },
-    { r: 5.5, tube: 0.016, rx: -0.68, ry: 0.5, op: 0.38 },
-    { r: 3.4, tube: 0.018, rx: 1.15, ry: -0.3, op: 0.48 },
+    { r: 4.5, tube: 0.022, rx: 0.42, ry: 0.2, op: 0.75 },
+    { r: 5.5, tube: 0.016, rx: -0.68, ry: 0.5, op: 0.45 },
+    { r: 3.4, tube: 0.018, rx: 1.15, ry: -0.3, op: 0.58 },
   ];
   ringConfigs.forEach((cfg) => {
     const mesh = new THREE.Mesh(
       new THREE.TorusGeometry(cfg.r, cfg.tube, 8, 96),
-      new THREE.MeshBasicMaterial({ color: 0xff2b49, transparent: true, opacity: cfg.op })
+      new THREE.MeshBasicMaterial({ color: 0xff0a24, transparent: true, opacity: cfg.op })
     );
     mesh.rotation.set(cfg.rx, cfg.ry, 0);
     heroCoreGroup.add(mesh);
     heroRings.push(mesh);
   });
 
-  // 260 Instanced floating crimson/rose/obsidian cube shards orbiting in a vortex ring
+  // Instanced sharp crimson & dark obsidian cube shards orbiting in a vortex ring
   const SHARD_COUNT = isMobile ? 160 : 260;
   const shardGeo = new THREE.BoxGeometry(1, 1, 1);
   const shardMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    roughness: 0.2,
-    metalness: 0.35,
-    emissive: 0xff1c3c,
-    emissiveIntensity: 1.45,
+    color: 0x160104,
+    roughness: 0.18,
+    metalness: 0.55,
+    emissive: 0xff0822,
+    emissiveIntensity: 0.95,
   });
   const heroShards = new THREE.InstancedMesh(shardGeo, shardMat, SHARD_COUNT);
   const shardData = [];
@@ -283,14 +284,14 @@ export function mountPortfolio3DWorld(canvas, options = {}) {
     const phase = rng() * Math.PI * 2;
     shardData.push({ angle, radius, zSpread, scale, speed, tumble, phase });
 
-    // Palette variation: mostly vivid crimson, some dark obsidian, rare bright rose-white sparks
+    // Pure razor-sharp crimson & deep blood-obsidian variation (zero milky white/pink)
     const roll = rng();
-    if (roll > 0.88) {
-      tempColor.setHex(0xffd8e0);
-    } else if (roll > 0.25) {
-      tempColor.setHSL(0.97 + rng() * 0.025, 0.96, 0.45 + rng() * 0.16);
+    if (roll > 0.84) {
+      tempColor.setHex(0xff142c);
+    } else if (roll > 0.28) {
+      tempColor.setHSL(0.985 + rng() * 0.015, 1.0, 0.34 + rng() * 0.14);
     } else {
-      tempColor.setHex(0x2d070e);
+      tempColor.setHex(0x220105);
     }
     heroShards.setColorAt(i, tempColor);
   }
@@ -346,8 +347,8 @@ export function mountPortfolio3DWorld(canvas, options = {}) {
   // 4. HIGH-SPEED CRIMSON LIGHT BEAMS / DATA STREAKS (matching video 00:04-05)
   // =========================================================================
   const BEAM_COUNT = 44;
-  const beamGeo = new THREE.BoxGeometry(1, 0.06, 0.06);
-  const beamMat = new THREE.MeshBasicMaterial({ color: 0xff3b58, transparent: true, opacity: 0.85 });
+  const beamGeo = new THREE.BoxGeometry(1, 0.055, 0.055);
+  const beamMat = new THREE.MeshBasicMaterial({ color: 0xff0a24, transparent: true, opacity: 0.92 });
   const beamsMesh = new THREE.InstancedMesh(beamGeo, beamMat, BEAM_COUNT);
   const beamData = [];
   for (let i = 0; i < BEAM_COUNT; i++) {
@@ -474,12 +475,12 @@ export function mountPortfolio3DWorld(canvas, options = {}) {
   projectsGroup.position.set(0, 0.8, -134);
 
   const projectNodeConfigs = [
-    { pos: [-5.2, 2.1, 1.4], color: 0xff2947 },
-    { pos: [-1.8, 3.0, -1.2], color: 0xff526b },
-    { pos: [2.2, 2.4, 0.8], color: 0xff1f3d },
-    { pos: [5.4, 1.2, -1.0], color: 0xff6e84 },
-    { pos: [-3.4, -1.6, -0.8], color: 0xff3350 },
-    { pos: [3.2, -1.5, 1.2], color: 0xff4058 },
+    { pos: [-5.2, 2.1, 1.4], color: 0xff0a24 },
+    { pos: [-1.8, 3.0, -1.2], color: 0xe6001f },
+    { pos: [2.2, 2.4, 0.8], color: 0xff142c },
+    { pos: [5.4, 1.2, -1.0], color: 0xd9001b },
+    { pos: [-3.4, -1.6, -0.8], color: 0xff0820 },
+    { pos: [3.2, -1.5, 1.2], color: 0xff1830 },
   ];
 
   const projectNodes = [];
@@ -532,11 +533,11 @@ export function mountPortfolio3DWorld(canvas, options = {}) {
   const spireBody = new THREE.Mesh(
     new THREE.CylinderGeometry(0.28, 0.92, 12.5, 16),
     new THREE.MeshStandardMaterial({
-      color: 0xe6dde0,
-      roughness: 0.25,
-      metalness: 0.85,
-      emissive: 0x3b0510,
-      emissiveIntensity: 0.6,
+      color: 0x160a0d,
+      roughness: 0.22,
+      metalness: 0.9,
+      emissive: 0x45000b,
+      emissiveIntensity: 0.7,
     })
   );
   spireGroup.add(spireBody);
@@ -591,10 +592,10 @@ export function mountPortfolio3DWorld(canvas, options = {}) {
     pPositions[i * 3 + 1] = -6.5 + rng() * 20;
     pPositions[i * 3 + 2] = 22 - rng() * 230;
 
-    if (rng() > 0.85) {
-      cTmp.setHex(0xffd0da);
+    if (rng() > 0.82) {
+      cTmp.setHex(0xff1a34);
     } else {
-      cTmp.setHSL(0.97 + rng() * 0.02, 0.95, 0.48 + rng() * 0.16);
+      cTmp.setHSL(0.985 + rng() * 0.015, 1.0, 0.36 + rng() * 0.14);
     }
     pColors[i * 3] = cTmp.r;
     pColors[i * 3 + 1] = cTmp.g;

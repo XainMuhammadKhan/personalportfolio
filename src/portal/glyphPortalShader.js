@@ -69,11 +69,11 @@ export const glyphPortalFragmentShader = /* glsl */ `
   const float PI  = 3.14159265359;
   const float TAU = 6.28318530718;
 
-  // --- Portfolio crimson/obsidian color palette ---
-  const vec3 PORTAL_COL = vec3(1.00, 0.14, 0.25); // #ff1f3d vivid crimson
-  const vec3 FIELD_COL  = vec3(0.84, 0.16, 0.28); // deep crimson-rose outer binary field
-  const vec3 HOT_COL    = vec3(1.00, 0.84, 0.87); // incandescent rose-white core glints
-  const vec3 OBSIDIAN   = vec3(0.036, 0.005, 0.011); // crimson-tinted obsidian shadow lift
+  // --- Sharp electric crimson/obsidian palette (zero milky pink/white washout) ---
+  const vec3 PORTAL_COL = vec3(1.00, 0.03, 0.11);   // #ff081c laser crimson
+  const vec3 FIELD_COL  = vec3(0.78, 0.02, 0.09);   // deep blood-crimson outer binary field
+  const vec3 HOT_COL    = vec3(1.00, 0.16, 0.22);   // sharp incandescent crimson glints
+  const vec3 OBSIDIAN   = vec3(0.026, 0.002, 0.005); // pure deep crimson-obsidian shadow lift
 
   float ease(float x) {
     x = clamp(x, 0.0, 1.0);
@@ -343,13 +343,13 @@ export const glyphPortalFragmentShader = /* glsl */ `
     float MESH_A = 0.11;
     float inten = glyph * Lp + mesh * clamp(Lp, 0.0, 1.0) * MESH_A;
 
-    // Color ramp: deep crimson outer field -> vivid crimson vortex -> rose-white peak glints
+    // Color ramp: deep crimson outer field -> laser crimson vortex -> sharp incandescent red peaks
     vec3 colr = mix(
       FIELD_COL,
-      PORTAL_COL * 1.25 + HOT_COL * clamp(Lp - 1.12, 0.0, 1.0) * 1.35,
+      PORTAL_COL * 1.28 + HOT_COL * clamp(Lp - 1.15, 0.0, 1.0) * 0.72,
       isPortalFlag
     );
-    colr += HOT_COL * clamp(Lp - 1.26, 0.0, 1.0) * 0.9;
+    colr += HOT_COL * clamp(Lp - 1.32, 0.0, 1.0) * 0.45;
 
     vec3 img = inten * colr;
 
@@ -371,11 +371,11 @@ export const glyphPortalFragmentShader = /* glsl */ `
     // Crimson warp tunnel bloom right as we pierce the singularity
     float pierce = ease((t - (uD1 - 0.55)) / 0.55);
     float tunnelGlow = gauss(length(frag), 0.35 + pierce * 1.8) * pierce * 0.85;
-    img += tunnelGlow * mix(PORTAL_COL, HOT_COL, 0.35 * pierce);
+    img += tunnelGlow * mix(PORTAL_COL, HOT_COL, 0.28 * pierce);
 
-    // Filmic soft tone curve matching frame(): 1 - exp(-3.2 * img^1.15)
+    // Filmic soft tone curve preserving pure red saturation
     img = clamp(img, 0.0001, 4.0);
-    img = 1.0 - exp(-pow(img, vec3(1.15)) * 3.15);
+    img = 1.0 - exp(-pow(img, vec3(1.18)) * 2.85);
 
     // Lift shadows to crimson-obsidian matching portfolio #070708
     float maxC = max(img.r, max(img.g, img.b));
