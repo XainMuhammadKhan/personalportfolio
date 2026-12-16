@@ -29,14 +29,19 @@
 }
 
 html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   scroll-behavior: smooth;
   background: #070708;
 }
 
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
   min-width: 320px;
-  overflow-x: hidden;
+  overflow-x: clip;
   background: var(--black);
   color: var(--text);
 }
@@ -1452,7 +1457,7 @@ img {
   top: 38%;
   left: 50%;
   z-index: -1;
-  width: 700px;
+  width: min(700px, 100%);
   height: 400px;
   content: '';
   border-radius: 50%;

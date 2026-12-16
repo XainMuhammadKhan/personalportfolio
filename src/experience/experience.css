@@ -3,16 +3,40 @@
    Matches the obsidian (#070708) & crimson (#ff1f3d) palette
    ========================================================================== */
 
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 .app-shell.app-shell-3d {
+  width: 100%;
+  max-width: 100%;
   background: transparent;
   overflow-x: clip;
-  max-width: 100%;
 }
 
 .app-shell.app-shell-3d main,
+.app-shell.app-shell-3d .section-wrap,
 .app-shell.app-shell-3d .site-footer {
   position: relative;
   z-index: 2;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.app-shell.app-shell-3d .contact-section::before {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
 }
 
 .hero-3d-frame,
@@ -792,7 +816,16 @@
   }
 
   .hero-3d-aperture {
-    min-height: 175px;
+    min-height: 185px;
+  }
+
+  .hero-3d-headline-col {
+    padding: 18px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(180deg, rgba(10, 6, 8, 0.62) 0%, rgba(7, 5, 7, 0.84) 100%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
   }
 
   .aperture-corner {

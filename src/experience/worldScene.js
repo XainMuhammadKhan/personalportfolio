@@ -125,9 +125,9 @@ export function mountPortfolio3DWorld(canvas, options = {}) {
 
   const bloomPass = new UnrealBloomPass(
     new THREE.Vector2(window.innerWidth, window.innerHeight),
-    isMobile ? 0.58 : 0.78,
-    0.52,
-    0.26
+    isMobile ? 0.45 : 0.78,
+    0.5,
+    0.3
   );
   composer.addPass(bloomPass);
   composer.addPass(new OutputPass());
@@ -665,8 +665,8 @@ export function mountPortfolio3DWorld(canvas, options = {}) {
 
     // Pull wide side landmarks inward on portrait mobile so every 3D centerpiece fits the screen
     const xSpread = portrait ? Math.max(0.32, aspect * 0.72) : 1.0;
-    heroCoreGroup.scale.setScalar(portrait ? Math.max(0.62, aspect * 1.12) : 1.0);
-    heroCoreGroup.position.set(0, portrait ? 2.15 : 1.35, 0);
+    heroCoreGroup.scale.setScalar(portrait ? Math.max(0.56, aspect * 1.04) : 1.0);
+    heroCoreGroup.position.set(0, portrait ? 2.65 : 1.35, 0);
     aboutGroup.position.x = -4.6 * xSpread;
     leftCore.position.x = -4.4 * (portrait ? 0.56 : 1.0);
     rightCore.position.x = 4.4 * (portrait ? 0.56 : 1.0);
