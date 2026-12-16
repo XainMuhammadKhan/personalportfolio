@@ -57,7 +57,7 @@ const HeroSection = ({ entered }) => (
               Hire me <HiArrowUpRight />
             </a>
             <a
-              href="/XAIN-KHAN-RESUME.pdf"
+              href="/XAIN_KHAN_RESUME.pdf"
               target="_blank"
               rel="noreferrer"
               className="neo-button neo-button-ghost"

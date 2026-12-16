@@ -81,23 +81,22 @@ body,
 .glass-hud-panel {
   position: relative;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-top-color: rgba(255, 10, 36, 0.42);
-  background: linear-gradient(145deg, rgba(14, 8, 10, 0.78) 0%, rgba(8, 5, 7, 0.88) 100%);
+  border-top-color: rgba(230, 0, 28, 0.36);
+  background: linear-gradient(145deg, rgba(12, 6, 8, 0.76) 0%, rgba(6, 3, 5, 0.88) 100%);
   box-shadow:
-    0 20px 44px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 rgba(255, 10, 36, 0.16),
-    0 0 0 1px rgba(255, 10, 36, 0.1);
+    0 20px 44px rgba(0, 0, 0, 0.76),
+    inset 0 1px 0 rgba(230, 0, 28, 0.14);
   backdrop-filter: blur(18px) saturate(1.15);
   -webkit-backdrop-filter: blur(18px) saturate(1.15);
   transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
 }
 
 .glass-hud-panel:hover {
-  border-color: rgba(255, 10, 36, 0.62);
+  border-color: rgba(230, 0, 28, 0.56);
   box-shadow:
-    0 24px 52px rgba(0, 0, 0, 0.8),
-    0 0 34px rgba(255, 10, 36, 0.22),
-    inset 0 1px 0 rgba(255, 18, 42, 0.28);
+    0 24px 52px rgba(0, 0, 0, 0.82),
+    0 0 24px rgba(230, 0, 28, 0.2),
+    inset 0 1px 0 rgba(255, 10, 36, 0.24);
 }
 
 /* ==========================================================================
@@ -588,18 +587,40 @@ body,
   line-height: 1;
 }
 
+.stat-card strong,
+.hero-id-stats strong {
+  color: var(--red-bright);
+  text-shadow: 0 0 12px rgba(230, 0, 28, 0.38);
+}
+
+.icon-well,
+.project-icon-well,
+.education-icon,
+.timeline-marker {
+  color: var(--red-bright);
+  border-color: rgba(230, 0, 28, 0.34);
+  box-shadow: 0 0 12px rgba(230, 0, 28, 0.15);
+}
+
+.icon-well svg,
+.project-icon-well svg,
+.education-icon svg {
+  filter: drop-shadow(0 0 5px rgba(230, 0, 28, 0.45));
+}
+
 .stage-counter-badge strong {
   font-size: clamp(3.4rem, 5.5vw, 5.2rem);
   font-weight: 700;
   color: #fff;
   letter-spacing: -0.06em;
-  text-shadow: 0 0 28px rgba(255, 31, 61, 0.45);
+  text-shadow: 0 0 18px rgba(230, 0, 28, 0.42);
 }
 
 .stage-counter-badge span {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 1.05rem;
   color: var(--red-bright);
+  text-shadow: 0 0 10px rgba(230, 0, 28, 0.38);
   letter-spacing: 0.1em;
 }
 
