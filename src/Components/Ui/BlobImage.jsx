@@ -7,7 +7,17 @@ const BlobImage = () => (
     <div className="portrait-glow" aria-hidden="true" />
     <div className="portrait-frame">
       <div className="portrait-index">01</div>
-      <img src="/projects/me.png" alt="Xain Muhammad Khan" />
+      <picture>
+        <source srcSet="/projects/me.webp" type="image/webp" />
+        <img
+          src="/projects/me.png"
+          alt="Portrait of Xain Muhammad Khan, Full-Stack and Mobile Software Engineer"
+          width="657"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
       <div className="portrait-scan" aria-hidden="true" />
       <div className="portrait-caption">
         <span>Based in Karachi</span>

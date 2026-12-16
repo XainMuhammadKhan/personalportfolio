@@ -8,14 +8,16 @@ const credentials = [
 ];
 
 const CertificationsSection = () => (
-  <section id="certifications" className="section-wrap stage-section stage-left-focus">
+  <section id="certifications" aria-labelledby="certifications-heading" className="section-wrap stage-section stage-left-focus">
     <div className="content-width">
       <div className="stage-asymmetric-grid stage-asymmetric-reverse">
         <div className="stage-content-col">
           <header className="section-heading compact-heading">
             <span className="eyebrow"><HiOutlineBadgeCheck /> 05 / Credentials</span>
-            <h2>Learning that compounds.<br /><em>Skills that ship.</em></h2>
-            <p>A technical foundation supported by continued specialisation across the disciplines I use every day.</p>
+            <h2 id="certifications-heading">Learning that compounds.<br /><em>Skills that ship.</em></h2>
+            <p>
+              A technical foundation supported by continued specialisation across my <a href="#skills" className="inline-internal-link">core stack</a>—or view my full <a href="/XAIN_KHAN_RESUME.pdf" target="_blank" rel="noopener noreferrer" className="inline-internal-link">resume PDF</a>.
+            </p>
           </header>
 
           <div className="credential-layout">

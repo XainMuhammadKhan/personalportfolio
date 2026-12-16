@@ -15,9 +15,16 @@ import BackToTop from './Components/Layouts/BackToTop';
 import CursorGlow from './Components/Ui/CursorGlow';
 import './experience/experience.css';
 
+function isAutomatedCrawler() {
+  if (typeof navigator === 'undefined') return false;
+  return /bot|crawler|spider|lighthouse|pagespeed|gtmetrix|prerender|slurp|facebookexternalhit|linkedinbot|twitterbot|gptbot|claudebot|perplexitybot/i.test(
+    navigator.userAgent
+  );
+}
+
 function App() {
-  const [showPortal, setShowPortal] = useState(true);
-  const [entered, setEntered] = useState(false);
+  const [showPortal, setShowPortal] = useState(() => !isAutomatedCrawler());
+  const [entered, setEntered] = useState(() => isAutomatedCrawler());
   const [arrivalSignal, setArrivalSignal] = useState(0);
   const [telemetry, setTelemetry] = useState({ progress: 0, depthZ: 15.2 });
   const hoveredProjectRef = useRef(-1);

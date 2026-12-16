@@ -7,6 +7,7 @@ import TypewriterSkills from '../Ui/TypeWriterSkills';
 const HeroSection = ({ entered }) => (
   <section
     id="intro"
+    aria-labelledby="hero-heading"
     className={`hero hero-3d section-wrap ${entered ? 'is-entered' : ''}`}
     tabIndex="-1"
   >
@@ -35,7 +36,7 @@ const HeroSection = ({ entered }) => (
       <div className="hero-3d-bottom">
         <div className="hero-3d-headline-col">
           <p className="hero-kicker">Hello, I&apos;m Xain Muhammad Khan</p>
-          <h1 className="hero-display-title">
+          <h1 id="hero-heading" className="hero-display-title">
             BUILDING DIGITAL
             <span>EXPERIENCES.</span>
           </h1>
@@ -59,7 +60,7 @@ const HeroSection = ({ entered }) => (
             <a
               href="/XAIN_KHAN_RESUME.pdf"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="neo-button neo-button-ghost"
             >
               Resume <HiOutlineDocumentText />
@@ -68,9 +69,20 @@ const HeroSection = ({ entered }) => (
         </div>
 
         {/* Compact Developer ID Card with Portrait + Stats tucked cleanly on the right */}
-        <aside className="hero-id-card glass-hud-panel">
+        <aside className="hero-id-card glass-hud-panel" aria-label="Developer profile summary">
           <div className="hero-id-photo">
-            <img src="/projects/me.png" alt="Xain Muhammad Khan" />
+            <picture>
+              <source srcSet="/projects/me.webp" type="image/webp" />
+              <img
+                src="/projects/me.png"
+                alt="Portrait of Xain Muhammad Khan, Full-Stack and Mobile Software Engineer based in Karachi"
+                width="657"
+                height="900"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+              />
+            </picture>
             <span className="hero-id-live">LIVE</span>
           </div>
 
@@ -88,10 +100,10 @@ const HeroSection = ({ entered }) => (
 
             <div className="hero-meta hero-id-links">
               <span><HiOutlineLocationMarker /> Karachi, PK</span>
-              <a href="https://github.com/XainMuhammadKhan" target="_blank" rel="noreferrer">
+              <a href="https://github.com/XainMuhammadKhan" target="_blank" rel="noopener noreferrer">
                 <FaGithub /> GitHub
               </a>
-              <a href="https://www.linkedin.com/in/xain-muhammad-khan-8a746b319/" target="_blank" rel="noreferrer">
+              <a href="https://www.linkedin.com/in/xain-muhammad-khan-8a746b319/" target="_blank" rel="noopener noreferrer">
                 <FaLinkedinIn /> LinkedIn
               </a>
             </div>

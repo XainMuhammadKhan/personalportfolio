@@ -65,19 +65,19 @@ const projects = [
 ];
 
 const PortfolioSection = ({ onHoverProject }) => (
-  <section id="projects" className="section-wrap stage-section">
+  <section id="projects" aria-labelledby="projects-heading" className="section-wrap stage-section">
     <div className="content-width">
       <header className="section-heading project-heading">
         <div>
           <span className="eyebrow"><HiOutlineViewGrid /> 04 / Selected work</span>
-          <h2>Products with purpose.<br /><em>Built end to end.</em></h2>
+          <h2 id="projects-heading">Products with purpose.<br /><em>Built end to end.</em></h2>
         </div>
         <div className="heading-action">
           <div className="stage-counter-inline">
             <strong>04</strong> <span>/ 06</span>
           </div>
-          <p>Six focused products spanning education, finance, communication, commerce and property technology. Hover a card to energize its 3D node.</p>
-          <a href="https://github.com/XainMuhammadKhan" target="_blank" rel="noreferrer" className="text-link">
+          <p>Six focused products spanning education, finance, communication, commerce and property technology. Hover a card to energize its 3D node, or <a href="#contact" className="inline-internal-link">get in touch</a> to build something together.</p>
+          <a href="https://github.com/XainMuhammadKhan" target="_blank" rel="noopener noreferrer" className="text-link">
             All repositories <FaGithub />
           </a>
         </div>
@@ -112,7 +112,7 @@ const PortfolioSection = ({ onHoverProject }) => (
                 </div>
               </div>
 
-              <a href={project.url} target="_blank" rel="noreferrer" className="project-repo-link" aria-label={`View ${project.title} on GitHub`}>
+              <a href={project.url} target="_blank" rel="noopener noreferrer" className="project-repo-link" aria-label={`View ${project.title} on GitHub`}>
                 <FaGithub /> View repository <HiArrowUpRight />
               </a>
             </article>

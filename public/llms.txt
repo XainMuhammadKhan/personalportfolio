@@ -1,0 +1,47 @@
+# Xain Muhammad Khan
+
+> Full-Stack and Mobile Software Engineer based in Karachi, Pakistan, specializing in React, Flutter, React Native, Django, Node.js, and interactive WebGL/Three.js digital products.
+
+This file summarizes the portfolio of Xain Muhammad Khan (`https://xainmk.vercel.app/`) for AI assistants, search engines, and developer discovery tools.
+
+## Profile
+- **Name**: Xain Muhammad Khan
+- **Role**: Full-Stack & Mobile Software Engineer
+- **Location**: Karachi, Pakistan
+- **Experience**: 3+ years building production web and mobile applications (12+ projects shipped)
+- **Education**: B.S. in Software Engineering — Department of Computer Science (UBIT), University of Karachi
+- **Availability**: Open for selected freelance, product engineering, and full-time software engineering opportunities
+- **Portfolio**: https://xainmk.vercel.app/
+- **Resume (PDF)**: https://xainmk.vercel.app/XAIN_KHAN_RESUME.pdf
+- **Email**: xain.k19@gmail.com
+- **GitHub**: https://github.com/XainMuhammadKhan
+- **LinkedIn**: https://www.linkedin.com/in/xain-muhammad-khan-8a746b319/
+- **Instagram**: https://www.instagram.com/xaiiiiiiin
+
+## Core Capabilities
+- **Frontend**: React, JavaScript, TypeScript, Tailwind CSS, Three.js / WebGL, Figma
+- **Mobile**: Flutter, Dart, React Native, Expo, Firebase, BLoC, Riverpod, GetX
+- **Backend & Data**: Node.js, Django, Python, PostgreSQL, MySQL, Supabase, Neon DB, Drizzle ORM, REST APIs
+- **DevOps & Workflow**: Git, Docker, Kubernetes, Jenkins
+
+## Specializations
+- Flutter Development (cross-platform mobile apps, state management, clean architecture)
+- Web Development (responsive frontends, backend services, database-driven applications)
+- AI & Machine Learning (applied intelligent systems, model integration, data-led features)
+
+## Selected Projects
+- [Quizzora](https://github.com/XainMuhammadKhan/Quizzora-Flutter): Interactive Flutter quiz platform with online/offline categories, difficulty levels, flashcards, authentication, and persistent user profiles (Flutter, Firebase, GetX, REST API).
+- [Mizana](https://github.com/XainMuhammadKhan/Mizana): Structured personal expense tracker built with Clean Architecture, BLoC state management, and Supabase authentication/storage (Flutter, BLoC, Supabase).
+- [ChatApp](https://github.com/XainMuhammadKhan/chatapp): Real-time Flutter communication app with authentication, user discovery, media sharing, presence indicators, and ZegoCloud audio/video calling (Flutter, Riverpod, Firestore, ZegoCloud).
+- [Grocix](https://github.com/XainMuhammadKhan/Grocix): Cross-platform smart grocery planner for shopping lists, item prioritization, and category insights (Expo, TypeScript, Neon DB, Drizzle).
+- [Immobilier](https://github.com/XainMuhammadKhan/Immobilier): Mobile real-estate property discovery platform featuring search, filters, saved listings, maps, and galleries (React Native, Expo, Supabase, Maps).
+- [Ghazzarah](https://github.com/XainMuhammadKhan/Ghazzarah): Intelligent personal finance manager for accounts, budgets, transactions, visual analytics, and exports (React Native, Supabase, React Query, Zustand).
+
+## Site Sections
+- [Home / Intro](https://xainmk.vercel.app/#intro)
+- [About](https://xainmk.vercel.app/#about)
+- [Skills & Capabilities](https://xainmk.vercel.app/#skills)
+- [Experience](https://xainmk.vercel.app/#experience)
+- [Selected Projects](https://xainmk.vercel.app/#projects)
+- [Education & Credentials](https://xainmk.vercel.app/#certifications)
+- [Contact](https://xainmk.vercel.app/#contact)

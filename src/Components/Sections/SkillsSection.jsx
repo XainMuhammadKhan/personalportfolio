@@ -46,18 +46,20 @@ const groups = [
 ];
 
 const SkillsSection = () => (
-  <section id="skills" className="section-wrap stage-section">
+  <section id="skills" aria-labelledby="skills-heading" className="section-wrap stage-section">
     <div className="content-width">
       <header className="section-heading split-heading">
         <div>
           <span className="eyebrow"><HiOutlineChip /> 02 / Capabilities</span>
-          <h2>One stack.<br /><em>Every layer.</em></h2>
+          <h2 id="skills-heading">One stack.<br /><em>Every layer.</em></h2>
         </div>
         <div className="stage-header-meta">
           <div className="stage-counter-inline">
             <strong>02</strong> <span>/ 06</span>
           </div>
-          <p>From the first wireframe to the final endpoint, these are the tools I reach for to ship complete products.</p>
+          <p>
+            From the first wireframe to the final endpoint, these are the tools I reach for to ship complete products—see them applied across my <a href="#projects" className="inline-internal-link">featured projects</a>.
+          </p>
         </div>
       </header>
 

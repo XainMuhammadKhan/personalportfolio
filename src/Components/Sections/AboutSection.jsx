@@ -15,7 +15,7 @@ const principles = [
 ];
 
 const AboutSection = () => (
-  <section id="about" className="section-wrap stage-section stage-right-focus">
+  <section id="about" aria-labelledby="about-heading" className="section-wrap stage-section stage-right-focus">
     <div className="content-width">
       <div className="stage-asymmetric-grid">
         {/* Left spatial window frames the 3D Holographic Circuit Monolith */}
@@ -31,7 +31,7 @@ const AboutSection = () => (
         <div className="stage-content-col">
           <header className="section-heading compact-heading">
             <span className="eyebrow"><HiOutlineSparkles /> 01 / About</span>
-            <h2>Developer by craft.<br /><em>Builder by nature.</em></h2>
+            <h2 id="about-heading">Developer by craft.<br /><em>Builder by nature.</em></h2>
             <p>
               I&apos;m Xain, a software engineer based in Karachi. I build across mobile and web, combining visual detail with the engineering discipline needed to make products dependable.
             </p>
@@ -41,10 +41,10 @@ const AboutSection = () => (
             <span className="panel-number">01</span>
             <p className="lead-copy">I like the difficult middle ground where design, logic and real-world constraints meet.</p>
             <p>
-              My work spans Flutter applications, modern React experiences, Django backends and practical database systems. I care about the tiny interaction and the big architectural decision in equal measure.
+              My work spans <a href="#skills" className="inline-internal-link">Flutter applications, modern React experiences, Django backends</a> and practical database systems. I care about the tiny interaction and the big architectural decision in equal measure.
             </p>
             <p>
-              The goal is always the same: turn a rough idea into software that feels simple, confident and genuinely useful.
+              The goal is always the same: turn a rough idea into software that feels simple, confident and genuinely useful. Explore my <a href="#projects" className="inline-internal-link">selected work</a> or <a href="#contact" className="inline-internal-link">start a conversation</a>.
             </p>
           </div>
 

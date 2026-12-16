@@ -30,18 +30,20 @@ const journey = [
 ];
 
 const ExperienceSection = () => (
-  <section id="experience" className="section-wrap stage-section">
+  <section id="experience" aria-labelledby="experience-heading" className="section-wrap stage-section">
     <div className="content-width">
       <header className="section-heading split-heading">
         <div>
           <span className="eyebrow"><HiBriefcase /> 03 / Experience</span>
-          <h2>The path so far.<br /><em>Still moving.</em></h2>
+          <h2 id="experience-heading">The path so far.<br /><em>Still moving.</em></h2>
         </div>
         <div className="stage-header-meta">
           <div className="stage-counter-inline">
             <strong>03</strong> <span>/ 06</span>
           </div>
-          <p>A practical journey built through shipping projects, learning across the stack and treating every new constraint as part of the craft.</p>
+          <p>
+            A practical journey built through <a href="#projects" className="inline-internal-link">shipping projects</a>, strengthening my <a href="#certifications" className="inline-internal-link">engineering foundation</a>, and treating every new constraint as part of the craft.
+          </p>
         </div>
       </header>
 

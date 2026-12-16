@@ -19,7 +19,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="section-wrap stage-section contact-section">
+    <section id="contact" aria-labelledby="contact-heading" className="section-wrap stage-section contact-section">
       <div className="content-width">
         <div className="contact-intro">
           <div className="contact-intro-top">
@@ -28,7 +28,7 @@ const ContactSection = () => {
               <strong>06</strong> <span>/ 06</span>
             </div>
           </div>
-          <h2>Have an idea?<br /><em>Let&apos;s make it real.</em></h2>
+          <h2 id="contact-heading">Have an idea?<br /><em>Let&apos;s make it real.</em></h2>
           <p>Tell me what you&apos;re building, where it needs to go and what success looks like. I&apos;ll meet you there.</p>
         </div>
 
@@ -49,8 +49,8 @@ const ContactSection = () => {
               <div><span>Location</span><strong>Karachi, Pakistan</strong></div>
             </div>
             <div className="social-wells">
-              <a href="https://github.com/XainMuhammadKhan" target="_blank" rel="noreferrer" aria-label="GitHub"><FaGithub /></a>
-              <a href="https://www.linkedin.com/in/xain-muhammad-khan-8a746b319/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><FaLinkedinIn /></a>
+              <a href="https://github.com/XainMuhammadKhan" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><FaGithub /></a>
+              <a href="https://www.linkedin.com/in/xain-muhammad-khan-8a746b319/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedinIn /></a>
             </div>
           </aside>
 
