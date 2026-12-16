@@ -651,17 +651,31 @@ export function mountPortfolio3DWorld(canvas, options = {}) {
   window.addEventListener('pointermove', onPointerMove, { passive: true });
 
   const onResize = () => {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const w = Math.max(1, canvas.clientWidth || window.innerWidth);
+    const h = Math.max(1, canvas.clientHeight || window.innerHeight);
+    const aspect = w / h;
+    const portrait = aspect < 1.0;
     const nextDpr = Math.min(window.devicePixelRatio || 1, w < 768 ? 1.35 : 1.75);
-    camera.aspect = w / h;
+    camera.aspect = aspect;
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(nextDpr);
     renderer.setSize(w, h, false);
     composer.setSize(w, h);
     bloomPass.setSize(w, h);
+
+    // Pull wide side landmarks inward on portrait mobile so every 3D centerpiece fits the screen
+    const xSpread = portrait ? Math.max(0.32, aspect * 0.72) : 1.0;
+    heroCoreGroup.scale.setScalar(portrait ? Math.max(0.62, aspect * 1.12) : 1.0);
+    heroCoreGroup.position.set(0, portrait ? 2.15 : 1.35, 0);
+    aboutGroup.position.x = -4.6 * xSpread;
+    leftCore.position.x = -4.4 * (portrait ? 0.56 : 1.0);
+    rightCore.position.x = 4.4 * (portrait ? 0.56 : 1.0);
+    projectsGroup.scale.set(portrait ? 0.54 : 1.0, portrait ? 0.72 : 1.0, 1.0);
+    spireGroup.position.x = 4.8 * xSpread;
   };
+  onResize();
   window.addEventListener('resize', onResize);
+  window.visualViewport?.addEventListener('resize', onResize);
 
   // Portal arrival burst state (smoothly rockets forward when portal hands off)
   let arrivalBurst = 1.0; // starts at 1.0 (resting) until triggerArrival() is called
@@ -704,27 +718,37 @@ export function mountPortfolio3DWorld(canvas, options = {}) {
     const scrollVelocity = (smoothScroll - lastScroll) / Math.max(dt, 0.008);
     lastScroll = smoothScroll;
 
-    // 2. Portal arrival burst interpolation (emerges from z+18 into Hero z+15.2)
+    // 2. Portal arrival burst & responsive portrait FOV/distance compensation
     if (arrivalBurst < 1.0) {
       arrivalBurst = Math.min(1.0, arrivalBurst + dt * 0.85);
     }
     const burstEase = 1 - Math.pow(1 - arrivalBurst, 3);
-    const arrivalOffsetZ = (1 - burstEase) * 18.0;
-    const targetFov = 50 + (1 - burstEase) * 28 + Math.min(Math.abs(scrollVelocity) * 18, 9);
+    const portrait = camera.aspect < 1.0;
+    const portraitFactor = portrait ? Math.min(1, 1.0 - camera.aspect) : 0;
+    const baseFov = portrait ? 50 + portraitFactor * 32 : 50;
+    const mobileZPull = portrait ? portraitFactor * 6.5 : 0;
+    const arrivalOffsetZ = (1 - burstEase) * 18.0 + mobileZPull;
+    const targetFov = baseFov + (1 - burstEase) * 24 + Math.min(Math.abs(scrollVelocity) * 18, 9);
     if (Math.abs(camera.fov - targetFov) > 0.05) {
       camera.fov += (targetFov - camera.fov) * (1 - Math.exp(-dt * 7));
       camera.updateProjectionMatrix();
     }
 
-    // 3. Camera position & parallax
+    // 3. Camera position & parallax (centered X on portrait so landmarks stay cleanly framed)
     pointer.x += (pointer.tx - pointer.x) * (1 - Math.exp(-dt * 4.5));
     pointer.y += (pointer.ty - pointer.y) * (1 - Math.exp(-dt * 4.5));
 
     cameraPath.getPointAt(smoothScroll, camPos);
     lookAtPath.getPointAt(smoothScroll, camTarget);
 
-    camPos.x += pointer.x * 1.15;
-    camPos.y += pointer.y * 0.72;
+    if (portrait) {
+      const xPull = Math.max(0.28, camera.aspect * 0.65);
+      camPos.x *= xPull;
+      camTarget.x *= xPull;
+    }
+
+    camPos.x += pointer.x * (portrait ? 0.45 : 1.15);
+    camPos.y += pointer.y * (portrait ? 0.35 : 0.72);
     camPos.z += arrivalOffsetZ;
 
     camera.position.copy(camPos);
@@ -855,6 +879,7 @@ export function mountPortfolio3DWorld(canvas, options = {}) {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', onResize);
+      window.visualViewport?.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);
       composer.dispose();
       renderer.dispose();

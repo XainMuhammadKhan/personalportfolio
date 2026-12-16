@@ -5,7 +5,8 @@
 
 .app-shell.app-shell-3d {
   background: transparent;
-  overflow: visible;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 .app-shell.app-shell-3d main,
@@ -14,10 +15,23 @@
   z-index: 2;
 }
 
+.hero-3d-frame,
+.hero-3d-headline-col,
+.hero-id-card,
+.stage-content-col,
+.stage-asymmetric-grid > *,
+.glass-hud-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
 /* Fixed full-viewport 3D WebGL backdrop */
 .world-3d-backdrop {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   z-index: 0;
   pointer-events: none;
   background: #090204;
@@ -748,15 +762,224 @@
 }
 
 @media (max-width: 640px) {
+  .content-width {
+    width: calc(100% - 28px);
+  }
+
+  .hud-nav-shell {
+    width: calc(100% - 24px);
+    min-height: 54px;
+    padding: 6px 8px 6px 14px;
+    border-radius: 18px;
+  }
+
   .hero.hero-3d {
-    padding: 96px 0 54px;
+    min-height: 100svh;
+    padding: 84px 0 44px;
+  }
+
+  .hero-3d-frame {
+    gap: 14px;
+  }
+
+  .hero-3d-top {
+    gap: 8px;
+    justify-content: flex-start;
+  }
+
+  .hero-telemetry-tag {
+    display: none;
+  }
+
+  .hero-3d-aperture {
+    min-height: 175px;
+  }
+
+  .aperture-corner {
+    width: 15px;
+    height: 15px;
+  }
+
+  .hero-3d .hero-kicker {
+    margin-bottom: 8px;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-3d .hero-display-title {
+    font-size: clamp(2rem, 9.4vw, 3rem);
+    line-height: 0.96;
+    letter-spacing: -0.045em;
+    overflow-wrap: break-word;
+  }
+
+  .hero-3d .role-line {
+    margin-top: 12px;
+    min-height: 28px;
+    font-size: 0.94rem;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .hero-3d .hero-summary {
+    margin-top: 10px;
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .hero-3d .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .hero-3d .hero-actions > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .hero-3d .hero-actions .neo-button {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    font-size: 0.72rem;
+    letter-spacing: 0.07em;
   }
 
   .hero-id-card {
     grid-template-columns: 1fr;
+    padding: 14px;
+    border-radius: 18px;
   }
 
   .hero-id-photo {
-    height: 190px;
+    height: 210px;
+  }
+
+  .hero-id-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .stage-section {
+    padding: 72px 0 60px;
+    min-height: auto;
+  }
+
+  .stage-counter-badge strong {
+    font-size: 2.5rem;
+  }
+
+  .stage-counter-inline strong {
+    font-size: 1.65rem;
+  }
+
+  .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .section-heading h2,
+  .contact-intro h2 {
+    font-size: clamp(1.9rem, 8.6vw, 2.65rem);
+    line-height: 1.05;
+  }
+
+  .about-story {
+    padding: 24px 18px 28px;
+    border-radius: 20px;
+  }
+
+  .about-story .lead-copy {
+    font-size: 1.2rem;
+    padding-right: 26px;
+  }
+
+  .stats-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .stats-grid-4 .stat-card {
+    min-height: 92px;
+    padding: 14px 12px;
+    border-radius: 16px;
+  }
+
+  .stats-grid-4 .stat-card strong {
+    font-size: 1.55rem;
+  }
+
+  .principle-card {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+
+  .skill-group {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .timeline::before {
+    left: 19px;
+  }
+
+  .timeline-row {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .timeline-marker {
+    width: 40px;
+    height: 40px;
+  }
+
+  .timeline-card {
+    grid-column: 1 / -1;
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .project-icon-card {
+    min-height: auto;
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .project-icon-card .project-body {
+    padding: 0;
+  }
+
+  .education-card {
+    padding: 22px 18px;
+    border-radius: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .credential-card {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .contact-item {
+    padding: 16px 14px;
+    border-radius: 16px;
+    gap: 12px;
+  }
+
+  .contact-item strong {
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-form {
+    padding: 22px 16px;
+    border-radius: 20px;
   }
 }

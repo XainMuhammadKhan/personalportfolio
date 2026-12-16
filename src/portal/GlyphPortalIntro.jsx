@@ -91,23 +91,31 @@ export default function GlyphPortalIntro({ onComplete }) {
       };
     }
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-    renderer.setPixelRatio(dpr);
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-
-    const atlasTexture = createGlyphAtlasTexture(64);
     const uniforms = {
-      uAtlas: { value: atlasTexture },
-      uResolution: { value: new THREE.Vector2(window.innerWidth * dpr, window.innerHeight * dpr) },
+      uAtlas: { value: null },
+      uResolution: { value: new THREE.Vector2(1, 1) },
       uTime: { value: 0 },
       uPointer: { value: new THREE.Vector2(0, 0) },
       uD0: { value: PORTAL_TIMING.D0 },
       uD1: { value: PORTAL_TIMING.D1 },
       uDur: { value: PORTAL_TIMING.DUR },
     };
+
+    const syncViewportSize = () => {
+      const w = Math.max(1, canvas.clientWidth || window.innerWidth);
+      const h = Math.max(1, canvas.clientHeight || window.innerHeight);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, w < 768 ? 1.5 : 1.75);
+      renderer.setPixelRatio(nextDpr);
+      renderer.setSize(w, h, false);
+      renderer.getDrawingBufferSize(uniforms.uResolution.value);
+    };
+    syncViewportSize();
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+    const atlasTexture = createGlyphAtlasTexture(64);
+    uniforms.uAtlas.value = atlasTexture;
 
     const material = new THREE.ShaderMaterial({
       vertexShader: glyphPortalVertexShader,
@@ -129,12 +137,10 @@ export default function GlyphPortalIntro({ onComplete }) {
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
     const onResize = () => {
-      const nextDpr = Math.min(window.devicePixelRatio || 1, 1.75);
-      renderer.setPixelRatio(nextDpr);
-      renderer.setSize(window.innerWidth, window.innerHeight, false);
-      uniforms.uResolution.value.set(window.innerWidth * nextDpr, window.innerHeight * nextDpr);
+      syncViewportSize();
     };
     window.addEventListener('resize', onResize);
+    window.visualViewport?.addEventListener('resize', onResize);
 
     let rafId = 0;
     let startMs = null;
@@ -182,6 +188,7 @@ export default function GlyphPortalIntro({ onComplete }) {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', onResize);
+      window.visualViewport?.removeEventListener('resize', onResize);
       window.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = prevOverflow;
       geometry.dispose();

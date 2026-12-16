@@ -1,6 +1,9 @@
 .glyph-portal-overlay {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   z-index: 200;
   overflow: hidden;
   background: #070708;
@@ -29,7 +32,10 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(18px, 3vw, 34px);
+  padding:
+    max(16px, env(safe-area-inset-top, 0px))
+    clamp(14px, 3vw, 34px)
+    max(18px, env(safe-area-inset-bottom, 0px));
   pointer-events: none;
 }
 
@@ -38,7 +44,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
 }
 
 .glyph-portal-badge {
@@ -145,13 +153,44 @@
 }
 
 @media (max-width: 640px) {
+  .glyph-portal-top {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .glyph-portal-badge {
+    max-width: 100%;
+    padding: 7px 11px;
+    gap: 7px;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .glyph-portal-skip {
+    padding: 8px 13px;
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    margin-left: auto;
+  }
+
   .glyph-portal-bottom {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 10px;
   }
 
   .glyph-portal-telemetry {
+    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px 12px;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  .glyph-portal-progress-track {
+    width: 100%;
   }
 }

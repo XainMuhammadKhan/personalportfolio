@@ -213,8 +213,8 @@ export const glyphPortalFragmentShader = /* glsl */ `
   }
 
   // Falling 0/1 binary rain columns along the far left & right edges (side_code)
-  float sideCode(float t, vec2 sc, float HW, float kVis) {
-    float cs = 0.056;
+  float sideCode(float t, vec2 sc, float HW, float kVis, float isPortrait) {
+    float cs = isPortrait > 0.5 ? 0.068 : 0.056;
     float colIdx = floor((sc.x + HW) / cs);
     float u = (sc.x + HW) / cs;
     float v = (sc.y + 10.0 + t * 0.32 * (1.0 + mod(colIdx, 3.0))) / cs;
@@ -226,18 +226,20 @@ export const glyphPortalFragmentShader = /* glsl */ `
     float gid = step(0.5, h2(iu, iv, 3.0));
     vec2 gUv = vec2((fu - 0.5) / 0.8 + 0.5, (fv - 0.5) / 0.8 + 0.5);
     float m = sampleAtlas(gUv, gid);
-    float edge = pow(max(clamp((abs(sc.x) - (HW - 0.78)) / 0.78, 0.0, 1.0), 0.0001), 1.5);
+    float band = isPortrait > 0.5 ? 0.32 : 0.78;
+    float edge = pow(max(clamp((abs(sc.x) - (HW - band)) / band, 0.0, 1.0), 0.0001), 1.5);
     float on = step(0.36, h2(iu, iv, 9.0)) * (0.35 + 0.65 * h2(iu, 7.0, 1.0));
-    return m * edge * on * kVis;
+    return m * edge * on * kVis * (isPortrait > 0.5 ? 0.65 : 1.0);
   }
 
   void main() {
     float t = uTime;
     float aspect = uResolution.x / max(uResolution.y, 1.0);
-    // Frame the portal comfortably on both wide desktop and narrow mobile screens
-    float HW = aspect >= 1.0 ? 2.35 : 1.55;
+    float isPortrait = aspect < 1.0 ? 1.0 : 0.0;
+    // Frame the circular portal boldly and dead-center on both wide desktop and narrow mobile screens
+    float HW = aspect >= 1.0 ? 2.35 : 1.38;
 
-    // Screen coordinates centered at (0, 0)
+    // Screen coordinates strictly centered at (0, 0) in physical drawing buffer pixels
     vec2 frag = (gl_FragCoord.xy - 0.5 * uResolution) / (0.5 * uResolution.x) * HW;
     vec3 cam = cameraState(t);
     float Z = cam.x;
@@ -259,13 +261,14 @@ export const glyphPortalFragmentShader = /* glsl */ `
       world.y * (1.0 + 0.14 * bul) + 0.008 * cos(world.x * 4.2 - t * 0.85)
     );
 
-    float CELL = 0.048;
+    // Slightly larger glyph cells on portrait mobile so 0s and 1s stay crisp and readable
+    float CELL = isPortrait > 0.5 ? 0.068 : 0.048;
     vec2 cu = warped / CELL;
     vec2 iu = floor(cu);
     vec2 fu = fract(cu);
 
     // Polar concentric rings inside the portal vortex
-    float NR = 16.0;
+    float NR = isPortrait > 0.5 ? 12.0 : 16.0;
     float prRaw = (ri - RP) / (RI - RP) * NR;
     bool inPortal = (ri < RI + 0.015) && (ri >= RP);
     bool inVoid = (ri < RP);
@@ -273,7 +276,8 @@ export const glyphPortalFragmentShader = /* glsl */ `
     float ipr = floor(max(prRaw, 0.0));
     float fpr = fract(max(prRaw, 0.0));
     float ringR = RP + (ipr + 0.5) / NR * (RI - RP);
-    float nsRing = max(floor(TAU * ringR / 0.032 + 0.5), 14.0);
+    float ringStep = isPortrait > 0.5 ? 0.046 : 0.032;
+    float nsRing = max(floor(TAU * ringR / ringStep + 0.5), 14.0);
 
     // Keplerian differential rotation: inner rings spin faster into the singularity
     float normRing = clamp(ipr / NR, 0.0, 1.0);
@@ -349,8 +353,10 @@ export const glyphPortalFragmentShader = /* glsl */ `
 
     vec3 img = inten * colr;
 
-    // Soft radial vignette falloff away from portal
-    float vig = 0.42 + 0.58 * exp(-((world.x / 2.65) * (world.x / 2.65) + (world.y / 1.75) * (world.y / 1.75)) * 0.72);
+    // Soft radial vignette falloff away from portal (adapted for tall portrait mobile too)
+    float vigX = isPortrait > 0.5 ? 1.55 : 2.65;
+    float vigY = isPortrait > 0.5 ? 2.45 : 1.75;
+    float vig = 0.42 + 0.58 * exp(-((world.x / vigX) * (world.x / vigX) + (world.y / vigY) * (world.y / vigY)) * 0.72);
     img *= vig;
 
     // Awakening reveal mask: cells switch on radially outward from portal core
@@ -359,7 +365,7 @@ export const glyphPortalFragmentShader = /* glsl */ `
 
     // Columns of falling 0/1 binary rain at left/right screen edges
     float sideVis = (1.0 - ease((t - uD0) / 0.9)) * min(t / 1.35, 1.0);
-    float sc = sideCode(t, frag, HW, sideVis);
+    float sc = sideCode(t, frag, HW, sideVis, isPortrait);
     img += sc * PORTAL_COL * 0.85;
 
     // Crimson warp tunnel bloom right as we pierce the singularity
